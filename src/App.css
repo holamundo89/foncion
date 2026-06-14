@@ -1,0 +1,1103 @@
+/*
+╔════════════════════════════════════════════════════════════════════════════════╗
+║                    🎨 SISTEMA DE COLORES CENTRALIZADO                         ║
+╚════════════════════════════════════════════════════════════════════════════════╝
+
+DESCRIPCIÓN:
+Este sistema permite cambiar todos los colores de la aplicación desde un solo
+lugar (el bloque :root debajo). Todos los botones, modales, inputs y elementos
+están configurados para usar estas variables CSS.
+
+CÓMO CAMBIAR COLORES:
+1. Edita las variables en el bloque :root{}
+2. Todos los elementos se actualizarán automáticamente
+
+VARIABLES PRINCIPALES:
+- --color-primary: Color principal de botones y acentos (#A4841C)
+- --color-primary-dark: Versión oscura del color principal
+- --color-bg-input: Color de fondo de inputs (#2b2b2b)
+- --color-text-primary: Color del texto principal (#e0e0e0)
+- --color-danger: Color rojo para acciones peligrosas
+
+CLASES CSS REUTILIZABLES:
+- .btn-primary-custom : Botones principales
+- .form-control-custom : Inputs personalizados
+- .card-custom : Tarjetas personalizadas
+- .modal-custom : Modales personalizados
+- .table-custom : Tablas personalizadas
+- .badge-custom : Badges principales
+- .badge-danger-custom : Badges de peligro
+
+EJEMPLO DE USO EN COMPONENTES:
+// Botón
+<Button className="btn-primary-custom">Guardar</Button>
+
+// Input
+<Form.Control className="form-control-custom" />
+
+// Card
+<Card className="card-custom">...</Card>
+
+Para estilos específicos, usa variables CSS:
+style={{ color: 'var(--color-primary)' }}
+style={{ backgroundColor: 'var(--color-bg-input)' }}
+
+════════════════════════════════════════════════════════════════════════════════
+*/
+
+/* ============================================
+   VARIABLES DE COLOR CENTRALIZADAS
+   ============================================ */
+:root {
+  /* Colores principales */
+  --color-primary: #A4841C;
+  --color-primary-dark: #8c7018;
+  --color-primary-light: #b5941f;
+
+  /* Colores de fondo */
+  --color-bg-dark: #121212;
+
+  --color-primary: #A4841C;
+  --color-primary-dark: #8c7018;
+  --color-primary-light: #b5941f;
+  
+  /* Colores de fondo */
+  --color-bg-dark: #121212;
+  --color-bg-darker: #0a0a0a;
+  --color-bg-card: #1e1e1e;
+  --color-bg-input: #2b2b2b;
+  
+  /* Colores de texto */
+  --color-text-primary: #e0e0e0;
+  --color-text-white: #ffffff;
+  --color-text-muted: #a0a0a0;
+  
+  /* Colores de borde */
+  --color-border-primary: rgba(164, 132, 28, 0.3);
+  --color-border-primary-strong: rgba(164, 132, 28, 0.5);
+  
+  /* Colores de estado */
+  --color-success: #28a745;
+  --color-danger: #dc3545;
+  --color-warning: #ffc107;
+  --color-info: #17a2b8;
+  
+  /* Colores navbar */
+  --color-navbar: #000000;
+  --color-navbar-dark: #0a0a0a;
+  --color-navbar-light: #1a1a1a;
+
+  /* Variables de Bootstrap para compatibilidad global con el tema oscuro */
+  --bs-card-bg: #1e1e1e;
+  --bs-card-color: #e0e0e0;
+  --bs-card-border-color: rgba(164, 132, 28, 0.3);
+}
+
+/* 1. Reset Global: Asegurar fondo oscuro absoluto para evitar espacios blancos */
+html, body {
+  background-color: var(--color-bg-dark) !important;
+  color: var(--color-text-primary) !important;
+  margin: 0;
+  padding: 0;
+}
+
+/* 2. Forzar Títulos Dorados (Solución robusta para Registro General y encabezados) */
+h1, h2, h3, h4, h5, .display-1, .display-2, .display-3, .display-4, .display-5, .text-gold, .modal-title {
+  color: var(--color-primary) !important;
+}
+
+/* Refuerzo específico para contenedores de página y textos en negrita */
+.main-page-container h1, 
+.main-page-container h2, 
+.main-page-container h3,
+.main-page-container .fw-bold {
+  color: var(--color-primary) !important;
+}
+
+/* Estilos específicos para la vista de Registro y componentes oscuros */
+.page-dark {
+  background-color: var(--color-bg-dark) !important;
+  min-height: 100vh;
+}
+
+.titulo-primary {
+  color: var(--color-primary) !important;
+}
+
+.card-dark {
+  background-color: var(--color-bg-card) !important;
+  border: 1px solid var(--color-border-primary) !important;
+  color: var(--color-text-primary) !important;
+}
+
+.text-muted-custom {
+  color: var(--color-text-muted) !important;
+}
+
+/* 3. Forzar Cuadros/Cards Oscuros (Soluciona Registro en blanco y cuadros de clientes) */
+.card, .bg-white, .bg-light {
+  background-color: var(--color-bg-card) !important;
+  color: var(--color-text-primary) !important;
+  border: 1px solid var(--color-border-primary) !important;
+}
+
+/* 4. Estilos de Inputs para Registro (Fondo oscuro, texto claro) */
+.form-control, .form-select, .input-group-text, .input-group-text-custom {
+  background-color: var(--color-bg-input) !important;
+  color: var(--color-text-primary) !important;
+  border: 1px solid var(--color-border-primary) !important;
+}
+
+.form-control:focus, .form-select:focus {
+  background-color: var(--color-bg-input) !important;
+  border-color: var(--color-primary) !important;
+  color: var(--color-text-primary) !important;
+  box-shadow: 0 0 0 0.25rem rgba(164, 132, 28, 0.25) !important;
+}
+.tarjeta-hover {
+    transition: transform 0.2s ease, shadow 0.2s ease;
+}
+
+.tarjeta-hover:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+}
+
+.line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;  
+    overflow: hidden;
+}
+
+/* ============================================
+   CONTENEDORES Y FONDOS PRINCIPALES
+   ============================================ */
+.main-page-container {
+  background-color: var(--color-bg-dark) !important;
+  min-height: 100vh;
+  padding-top: 80px; /* Para no quedar debajo del navbar */
+  color: var(--color-text-primary);
+}
+
+.bg-radial-premium {
+  background-image: radial-gradient(circle at 50% 50%, rgba(164, 132, 28, 0.22) 0%, rgba(10, 10, 10, 1) 85%) !important;
+  background-color: #0a0a0a !important;
+  min-height: 100vh;
+  background-attachment: fixed;
+  padding: 40px 20px;
+}
+
+/* ============================================
+   ESTILOS REUTILIZABLES PARA BOTONES
+   ============================================ */
+.btn-primary-custom {
+  background-color: var(--color-primary) !important;
+  border-color: var(--color-primary) !important;
+  color: var(--color-text-white) !important;
+  font-weight: bold;
+  border: none !important;
+}
+
+.btn-primary-custom:hover {
+  background-color: var(--color-primary-dark) !important;
+  border-color: var(--color-primary-dark) !important;
+}
+
+.btn-primary-custom:disabled,
+.btn-primary-custom:disabled:hover {
+  background-color: var(--color-primary) !important;
+  opacity: 0.6;
+}
+
+.btn-secondary-custom {
+  background-color: #6c757d !important;
+  border-color: #6c757d !important;
+  color: var(--color-text-white) !important;
+  font-weight: bold;
+}
+
+.btn-secondary-custom:hover {
+  background-color: #5a6268 !important;
+  border-color: #5a6268 !important;
+}
+
+.btn-danger-custom {
+  background-color: var(--color-danger) !important;
+  border-color: var(--color-danger) !important;
+  color: var(--color-text-white) !important;
+  font-weight: bold;
+}
+
+.btn-danger-custom:hover {
+  background-color: #c82333 !important;
+  border-color: #c82333 !important;
+}
+
+.btn-success-custom {
+  background-color: var(--color-success) !important;
+  border-color: var(--color-success) !important;
+  color: var(--color-text-white) !important;
+  font-weight: bold;
+}
+
+.btn-gold {
+  background-color: var(--color-primary) !important;
+  color: var(--color-text-white) !important;
+  border: 1px solid var(--color-primary) !important;
+  transition: all 0.2s ease !important;
+  font-weight: bold;
+}
+
+.btn-gold:hover {
+  background-color: var(--color-primary-dark) !important;
+  transform: translateY(-1px);
+}
+
+.btn-outline-gold {
+  color: var(--color-primary) !important;
+  background-color: transparent !important;
+  border: 1px solid var(--color-primary) !important;
+  transition: all 0.2s ease !important;
+  font-weight: bold;
+}
+
+.btn-outline-gold:hover {
+  background-color: var(--color-primary) !important;
+  color: white !important;
+}
+
+.btn-outline-danger-custom {
+  color: var(--color-danger) !important;
+  border: 1px solid var(--color-danger) !important;
+  background-color: transparent !important;
+}
+
+.btn-outline-danger-custom:hover {
+  background-color: var(--color-danger) !important;
+  color: white !important;
+}
+
+/* ============================================
+   ESTILOS REUTILIZABLES PARA MODALES
+   ============================================ */
+.modal-custom .modal-content {
+  background-color: var(--color-bg-card) !important;
+  color: var(--color-text-primary) !important;
+  border: 1px solid var(--color-border-primary) !important;
+}
+
+.modal-custom .modal-header {
+  background-color: var(--color-bg-card) !important;
+  border-bottom: 1px solid var(--color-border-primary) !important;
+  color: var(--color-text-primary) !important;
+}
+
+.modal-custom .modal-header .modal-title {
+  color: var(--color-primary) !important;
+  font-weight: bold;
+}
+
+.modal-custom .modal-footer {
+  background-color: var(--color-bg-card) !important;
+  border-top: 1px solid var(--color-border-primary) !important;
+}
+
+.modal-custom .btn-close {
+  filter: invert(1) !important;
+}
+
+/* ============================================
+   ESTILOS PARA INPUTS
+   ============================================ */
+.input-premium,
+.form-control-custom {
+  background-color: var(--color-bg-input) !important;
+  color: var(--color-text-primary) !important;
+  border-color: var(--color-border-primary) !important;
+  border: 1px solid var(--color-border-primary) !important;
+}
+
+.input-premium:focus,
+.form-control-custom:focus {
+  background-color: var(--color-bg-input) !important;
+  color: var(--color-text-primary) !important;
+  border-color: var(--color-primary) !important;
+  box-shadow: 0 0 0 0.2rem rgba(164, 132, 28, 0.25) !important;
+}
+
+.form-label {
+  color: var(--color-text-primary) !important;
+}
+
+/* ============================================
+   ESTILOS PARA TABLAS
+   ============================================ */
+.table-custom {
+  --bs-table-bg: var(--color-bg-card) !important;
+  --bs-table-color: var(--color-text-primary) !important;
+  --bs-table-border-color: var(--color-border-primary) !important;
+  --bs-table-hover-bg: rgba(164, 132, 28, 0.1) !important;
+  background-color: var(--color-bg-card) !important;
+  color: var(--color-text-primary) !important;
+  border-color: var(--color-border-primary) !important;
+}
+
+.table-custom thead {
+  background-color: var(--color-bg-input);
+  border-bottom: 2px solid var(--color-border-primary-strong);
+}
+
+.table-custom tbody tr {
+  border-bottom: 1px solid var(--color-border-primary);
+}
+
+.table-custom tbody tr:hover {
+  background-color: rgba(164, 132, 28, 0.1);
+}
+
+/* Helper para Input Groups */
+.input-group-text-custom {
+  background-color: var(--color-bg-input) !important;
+  color: var(--color-primary) !important;
+  border: 1px solid var(--color-border-primary) !important;
+}
+
+/* ============================================
+   ESTILOS PARA BADGES
+   ============================================ */
+.badge-custom {
+  background-color: var(--color-primary) !important;
+  color: var(--color-text-white) !important;
+  font-weight: bold;
+}
+
+.badge-danger-custom {
+  background-color: var(--color-danger) !important;
+  color: var(--color-text-white) !important;
+}
+
+.badge-success-custom {
+  background-color: var(--color-success) !important;
+  color: var(--color-text-white) !important;
+}
+
+/* ============================================
+   ESTILOS PARA CARDS
+   ============================================ */
+.card-custom {
+  background-color: var(--color-bg-card) !important;
+  color: var(--color-text-primary) !important;
+  border: 1px solid #000000 !important; /* Borde negro para eliminar el efecto blanco */
+}
+
+.card-custom .card-header {
+  background-color: var(--color-bg-input) !important;
+  border-bottom: 1px solid var(--color-border-primary) !important;
+}
+
+/* ============================================
+   ESTILOS DE PERFIL (VistaCliente)
+   ============================================ */
+.perfil-card {
+  background: rgba(18, 18, 18, 0.8) !important;
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--color-border-primary) !important;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+}
+
+.perfil-info-block {
+  background: rgba(12, 12, 12, 0.65) !important;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 12px;
+  padding: 20px;
+  transition: all 0.3s ease;
+}
+
+.perfil-info-block:hover {
+  border-color: var(--color-primary);
+  background: rgba(15, 15, 15, 0.85) !important;
+}
+
+.perfil-icon-wrapper {
+  background: rgba(164, 132, 28, 0.1);
+  color: var(--color-primary);
+  border-radius: 10px;
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-border-primary);
+}
+
+.avatar-img {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  border: 3px solid var(--color-primary);
+  box-shadow: 0 0 20px rgba(164, 132, 28, 0.3);
+  border-radius: 50%;
+}
+
+/* ============================================
+   ESTILOS DE LOGIN (Animaciones)
+   ============================================ */
+@keyframes moverDegradado {
+  0% { background-position: 0% 0%; }
+  50% { background-position: 0% 100%; }
+  100% { background-position: 0% 0%; }
+}
+
+.login-card-animated {
+  background: linear-gradient(to bottom, var(--color-primary) 0%, #121212 70%) !important;
+  background-size: 100% 200% !important;
+  animation: moverDegradado 8s ease infinite;
+  border: 2px solid #000 !important;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  border-radius: 15px;
+}
+
+.text-gold {
+  color: var(--color-primary) !important;
+}
+
+
+.margen-superior-main {
+  margin-top: 50px;
+  padding: 20px;
+}
+
+.color-navbar {
+  background-color: var(--color-navbar) !important;
+  background-image: linear-gradient(
+    180deg,
+    var(--color-navbar-dark) 0%,
+    var(--color-navbar) 100%
+  ) !important;
+  border-bottom: 1px solid var(--color-border-primary) !important;
+}
+
+.color-texto-marca {
+  color: var(--color-primary) !important;
+  font-size: 20px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.navbar-toggler {
+  border-color: rgba(255, 255, 255, 0.5) !important;
+}
+
+.navbar-toggler-icon {
+  filter: invert(1);
+}
+
+.offcanvas {
+  background-color: var(--color-bg-darker) !important;
+  border-left: 1px solid var(--color-border-primary) !important;
+  color: white !important;
+}
+
+.offcanvas .btn-close {
+  filter: invert(1);
+}
+
+.nav-link {
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+  color: var(--color-primary) !important;
+}
+
+.estilo-contenedor-login {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 108%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #ffdee9, #b5fffc);
+  overflow: hidden;
+  padding: 20px;
+}
+
+/* -------------------------------
+   Estilos para TarjetaCategoria
+---------------------------------*/
+
+.tarjeta-categoria-contenedor {
+  position: relative;
+  overflow: hidden;
+}
+
+.tarjeta-categoria-cuerpo {
+  transition: opacity 150ms ease;
+}
+
+.tarjeta-categoria-cuerpo-activo {
+  opacity: 0.4;
+}
+
+.tarjeta-categoria-cuerpo-inactivo {
+  opacity: 1;
+}
+
+.tarjeta-categoria-placeholder-imagen {
+  height: 50px;
+  width: 50px;
+}
+
+.tarjeta-categoria-capa {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.25);
+  padding: 8px;
+}
+
+.tarjeta-categoria-botones-capa {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 8px;
+  padding: 6px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+/* -------------------------------
+   Estilos para View Inicio
+---------------------------------*/
+
+.inicio-contenedor {
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.inicio-titulo {
+  font-size: 3rem;
+  font-weight: bold;
+  color: var(--color-primary);
+  margin-bottom: 1rem;
+}
+
+.inicio-subtitulo {
+  font-size: 1.2rem;
+  color: var(--color-text-muted);
+  margin-bottom: 2rem;
+  max-width: 600px;
+}
+
+.inicio-estadisticas {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.estadistica-card {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border-primary);
+  padding: 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  min-width: 150px;
+}
+
+.estadistica-numero {
+  font-size: 2rem;
+  font-weight: bold;
+  color: var(--color-primary);
+}
+
+.estadistica-texto {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+/* -------------------------------
+   Estilos para View Categoria
+---------------------------------*/
+
+.categoria-contenedor {
+  background: var(--color-bg-dark);
+  min-height: 70vh;
+  padding: 2rem 0;
+}
+
+.categoria-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.categoria-titulo {
+  color: var(--color-text-white);
+  font-size: 2.5rem;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+.categoria-subtitulo {
+  color: var(--color-text-muted);
+  font-size: 1.1rem;
+}
+
+.categoria-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  padding: 0 1rem;
+}
+
+/* -------------------------------
+   Estilos para View Vehiculos
+---------------------------------*/
+
+.vehiculos-contenedor {
+  background: var(--color-bg-dark);
+  min-height: 70vh;
+  padding: 2rem 0;
+}
+
+.vehiculos-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.vehiculos-titulo {
+  color: var(--color-text-white);
+  font-size: 2.5rem;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+.vehiculos-subtitulo {
+  color: var(--color-text-muted);
+  font-size: 1.1rem;
+}
+
+.vehiculos-busqueda {
+  max-width: 500px;
+  margin: 0 auto 2rem;
+}
+
+.vehiculos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 1.5rem;
+  padding: 0 1rem;
+}
+
+.vehiculo-card {
+  background: var(--color-bg-card);
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--color-border-primary);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.vehiculo-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(164, 132, 28, 0.2);
+}
+
+.admin-img-wrapper {
+  height: 240px; /* Altura fija para el contenedor de la imagen */
+  width: 100%; /* Ancho completo */
+  overflow: hidden; /* Oculta cualquier parte de la imagen que se desborde */
+  background-color: #000; /* Fondo negro para el contenedor */
+  border: none !important; /* Eliminar cualquier borde residual */
+}
+
+/* Corregimos el carrusel para que las imágenes llenen el cuadro sin romper el funcionamiento de las diapositivas */
+.admin-img-wrapper .carousel,
+.admin-img-wrapper .carousel-inner {
+  height: 100% !important;
+  width: 100% !important;
+}
+
+.admin-img-wrapper .carousel-item {
+  height: 100% !important;
+  /* Eliminamos display: block !important para permitir la animación de Bootstrap */
+}
+
+.vehiculo-imagen, 
+.admin-img-wrapper img,
+.admin-img-wrapper .carousel-item img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block;
+  background-color: #000; /* Asegura que el fondo de la imagen sea negro si hay espacios */
+  min-height: 240px; /* Evita colapsos de altura */
+}
+
+/* Mejoramos la visibilidad de los controles del carrusel en el tema oscuro */
+.admin-img-wrapper .carousel-control-prev-icon,
+.admin-img-wrapper .carousel-control-next-icon {
+  filter: drop-shadow(0px 0px 3px rgba(164, 132, 28, 0.8));
+  width: 2rem;
+  height: 2rem;
+}
+
+.vehiculo-card .card-body {
+  padding: 1rem !important;
+}
+
+.vehiculo-info {
+  padding: 0.5rem 0;
+}
+
+.vehiculo-titulo {
+  font-size: 1.15rem;
+  font-weight: bold;
+  color: var(--color-primary);
+  margin-bottom: 0.25rem;
+}
+
+.vehiculo-datos {
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  line-height: 1.4;
+  margin-bottom: 0.5rem;
+}
+
+.vehiculo-datos strong {
+  color: var(--color-text-primary);
+}
+
+.vehiculo-botones {
+  padding: 1rem 1.5rem;
+  background: var(--color-bg-input);
+  display: flex;
+  justify-content: space-between;
+}
+
+/* -------------------------------
+   Estilos para View Login
+---------------------------------*/
+
+.login-card {
+  background: var(--color-bg-card);
+  border-radius: 20px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+  border: 1px solid var(--color-border-primary);
+  padding: 2.5rem;
+  max-width: 400px;
+  width: 100%;
+}
+
+.login-titulo {
+  text-align: center;
+  color: var(--color-primary);
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+.login-subtitulo {
+  text-align: center;
+  color: var(--color-text-muted);
+  margin-bottom: 2rem;
+}
+
+.login-form-group {
+  margin-bottom: 1.5rem;
+}
+
+.login-label {
+  display: block;
+  color: var(--color-text-primary);
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+.login-input {
+  width: 100%;
+  padding: 0.75rem;
+  border: 2px solid var(--color-border-primary);
+  border-radius: 8px;
+  font-size: 1rem;
+  background-color: var(--color-bg-input);
+  color: var(--color-text-primary);
+  transition: border-color 0.3s ease;
+}
+
+.login-input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(164, 132, 28, 0.25);
+}
+
+.login-boton {
+  width: 100%;
+  padding: 0.75rem;
+  background: var(--color-primary);
+  color: var(--color-text-white);
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.login-boton:hover {
+  background: var(--color-primary-dark);
+  transform: translateY(-2px);
+}
+
+.login-boton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* -------------------------------
+   Estilos para View Pagina404
+---------------------------------*/
+
+.error-404-contenedor {
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.error-404-numero {
+  font-size: 8rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+  text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.error-404-titulo {
+  font-size: 2.5rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+
+.error-404-mensaje {
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+  opacity: 0.9;
+}
+
+.error-404-boton {
+  padding: 0.75rem 1.5rem;
+  background: white;
+  color: #667eea;
+  text-decoration: none;
+  border-radius: 25px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.error-404-boton:hover {
+  background: #f8f9fa;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* -------------------------------
+   Estilos Responsivos
+---------------------------------*/
+
+@media (max-width: 768px) {
+  .inicio-titulo {
+    font-size: 2rem;
+  }
+
+  .categoria-titulo,
+  .vehiculos-titulo,
+  .error-404-numero {
+    font-size: 2rem;
+  }
+
+  .vehiculos-grid,
+  .categoria-grid {
+    grid-template-columns: 1fr;
+    padding: 0 0.5rem;
+  }
+
+  .inicio-estadisticas {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .vehiculo-botones {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .login-card {
+    margin: 1rem;
+    padding: 1.5rem;
+  }
+}
+
+.input-premium {
+  background-color: #2b2b2b !important;
+  color: #ffffff !important;
+  border: 1px solid #A4841C !important;
+}
+
+.input-premium:focus {
+  box-shadow: 0 0 8px rgba(164, 132, 28, 0.5) !important;
+  border-color: #ffffff !important;
+  color: #ffffff !important;
+  background-color: #2b2b2b !important;
+}
+
+.input-premium option {
+  background-color: #1e1e1e !important;
+  color: #ffffff !important;
+}
+
+/* Custom premium gold-black pagination style */
+.pagination {
+  margin: 0;
+  display: flex;
+  gap: 4px;
+}
+
+.pagination .page-item .page-link {
+  background-color: #1e1e1e !important;
+  color: #e0e0e0 !important;
+  border: 1px solid rgba(164, 132, 28, 0.3) !important;
+  border-radius: 6px !important;
+  padding: 6px 12px;
+  font-size: 0.9rem;
+  transition: all 0.2s ease-in-out;
+}
+
+.pagination .page-item .page-link:hover {
+  background-color: #A4841C !important;
+  color: #ffffff !important;
+  border-color: #A4841C !important;
+  transform: translateY(-1px);
+}
+
+.pagination .page-item.active .page-link {
+  background-color: #A4841C !important;
+  color: #ffffff !important;
+  border-color: #A4841C !important;
+  font-weight: bold;
+  box-shadow: 0 0 10px rgba(164, 132, 28, 0.4) !important;
+}
+
+.pagination .page-item.disabled .page-link {
+  background-color: #121212 !important;
+  color: #555555 !important;
+  border-color: rgba(255, 255, 255, 0.05) !important;
+  cursor: not-allowed;
+}
+
+/* Page size selector premium styling */
+.form-select-sm, .form-select {
+  background-color: #1e1e1e !important;
+  color: #e0e0e0 !important;
+  border: 1px solid rgba(164, 132, 28, 0.4) !important;
+  transition: all 0.2s ease-in-out;
+}
+
+.form-select-sm:focus, .form-select:focus {
+  border-color: #A4841C !important;
+  box-shadow: 0 0 8px rgba(164, 132, 28, 0.5) !important;
+}
+
+/* Formularios oscuros - Labels */
+.bg-dark .form-label,
+.text-white .form-label {
+  color: #ffffff !important;
+}
+
+.form-label {
+  color: #ffffff !important;
+}
+
+/* Sobreescribir alertas de Bootstrap para que sean elegantes */
+.alert-info {
+  background-color: var(--color-bg-card) !important;
+  border: 1px solid var(--color-primary) !important;
+  color: var(--color-text-primary) !important;
+}
+
+/* =============================================
+   MODALES - OVERRIDE NEGRO PURO (Admin Theme)
+   Bootstrap 5 usa variables CSS internas que
+   hay que sobreescribir directamente.
+   ============================================= */
+
+/* Sobreescribir variables CSS de Bootstrap para el modal */
+:root {
+  --bs-modal-bg: #121212;
+  --bs-modal-color: #ffffff;
+  --bs-modal-border-color: rgba(164, 132, 28, 0.35);
+  --bs-modal-header-bg: #1a1a1a;
+  --bs-modal-footer-bg: #1a1a1a;
+  --bs-modal-header-border-color: rgba(164, 132, 28, 0.3);
+  --bs-modal-footer-border-color: rgba(164, 132, 28, 0.3);
+}
+
+.modal-content {
+  background-color: #121212 !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(164, 132, 28, 0.35) !important;
+}
+
+.modal-header {
+  background-color: #1a1a1a !important;
+  border-bottom: 1px solid rgba(164, 132, 28, 0.3) !important;
+  color: #ffffff !important;
+}
+
+.modal-body {
+  background-color: #121212 !important;
+  color: #ffffff !important;
+}
+
+.modal-footer {
+  background-color: #1a1a1a !important;
+  border-top: 1px solid rgba(164, 132, 28, 0.3) !important;
+  color: #ffffff !important;
+}
+
+.modal-header .btn-close {
+  filter: invert(1) brightness(1.5) !important;
+}
+
+.modal-backdrop {
+  background-color: #000000 !important;
+}
+
+.modal-backdrop.show {
+  opacity: 0.75 !important;
+}
+
+/* bg-dark dentro de modales también negro puro */
+.modal .bg-dark,
+.modal-content .bg-dark {
+  background-color: #121212 !important;
+}
+
+/* text-muted dentro de modales = blanco semitransparente */
+.modal-content .text-muted {
+  color: rgba(255, 255, 255, 0.5) !important;
+}
